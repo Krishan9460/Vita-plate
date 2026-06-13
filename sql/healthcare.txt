@@ -1,0 +1,9 @@
+Act as a professional website maker
+I want a website in which this thing comes under as
+Healthcare website
+Proper explanation of daily diet
+Food nutrients information
+Diagram of foods
+Information under diagram
+It should be simple and well organized
+in the html page

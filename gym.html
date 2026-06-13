@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Login</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b17;
+      --panel: rgba(16, 24, 50, 0.95);
+      --panel-soft: rgba(255, 255, 255, 0.06);
+      --accent: #5f88ff;
+      --accent-2: #4de7c8;
+      --text: #eef2ff;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(93, 128, 255, 0.25), transparent 28%),
+        linear-gradient(180deg, #102145 0%, #070b17 42%, #01040a 100%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 30px;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) minmax(360px, 460px);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 4vw, 3.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 540px;
+      color: rgba(238, 242, 255, 0.82);
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .login-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 34px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .login-card header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .login-card header h2 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .login-card header span {
+      color: rgba(238, 242, 255, 0.72);
+      font-size: 0.96rem;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      color: rgba(238, 242, 255, 0.82);
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      border-color: rgba(93, 136, 255, 0.8);
+      box-shadow: 0 0 0 4px rgba(93, 136, 255, 0.14);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #071429;
+      font-weight: 700;
+      padding: 16px 0;
+      cursor: pointer;
+      box-shadow: 0 20px 35px rgba(33, 67, 168, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 24px 42px rgba(33, 67, 168, 0.28);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info-item strong {
+      color: rgba(238, 242, 255, 0.9);
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .equipment {
+      position: relative;
+      width: 380px;
+      height: 420px;
+      transform-style: preserve-3d;
+      transform: rotateX(18deg) rotateY(-20deg);
+    }
+
+    .equipment::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 10%, rgba(93, 136, 255, 0.16), transparent 28%),
+        radial-gradient(circle at 20% 90%, rgba(77, 231, 200, 0.12), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 60%);
+      pointer-events: none;
+    }
+
+    .bench {
+      position: absolute;
+      left: 50%;
+      top: 62%;
+      width: 330px;
+      height: 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #242d51, #1b2341);
+      transform: translateX(-50%) rotateX(20deg);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+    }
+
+    .bench::before,
+    .bench::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 80px;
+      background: linear-gradient(180deg, #262c4e, #111624);
+      border-radius: 14px;
+      left: 20px;
+      top: 100%;
+      transform-origin: top center;
+      transform: rotateX(18deg) translateY(-10px);
+    }
+
+    .bench::after {
+      left: auto;
+      right: 20px;
+    }
+
+    .barbell {
+      position: absolute;
+      left: 50%;
+      top: 35%;
+      width: 340px;
+      height: 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4c5777, #1b2434);
+      transform: translateX(-50%) translateZ(18px);
+      box-shadow: 0 16px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .barbell::before,
+    .barbell::after {
+      content: "";
+      position: absolute;
+      width: 52px;
+      height: 58px;
+      background: linear-gradient(135deg, #1d2340, #2f3a5c);
+      border-radius: 18px;
+      top: -20px;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+
+    .barbell::before {
+      left: -12px;
+      transform: rotateZ(4deg);
+    }
+
+    .barbell::after {
+      right: -12px;
+      transform: rotateZ(-4deg);
+    }
+
+    .plate {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(93, 136, 255, 0.35), rgba(23, 39, 81, 0.92));
+      border: 10px solid rgba(255, 255, 255, 0.08);
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(-20px);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .plate::before {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .kettlebell {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -20%) translateZ(16px);
+      display: grid;
+      place-items: center;
+    }
+
+    .kettlebell .body {
+      width: 100px;
+      height: 86px;
+      background: linear-gradient(180deg, #2a3459, #121827);
+      border-radius: 999px 999px 140px 140px;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .kettlebell .handle {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      width: 82px;
+      height: 44px;
+      border: 16px solid #121827;
+      border-bottom-color: transparent;
+      border-radius: 60px 60px 0 0;
+      transform: translateX(-50%);
+      background: transparent;
+    }
+
+    .kettlebell .label {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .shadow-base {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      width: 240px;
+      height: 18px;
+      background: radial-gradient(circle, rgba(3, 6, 10, 0.5), transparent 65%);
+      transform: translateX(-50%);
+      filter: blur(1px);
+    }
+
+    @media (max-width: 920px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+      .scene {
+        min-height: 480px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p>Power up your workout routine.</p>
+        <h1>Gym Login with 3D Fitness Gear</h1>
+      </div>
+      <p>
+        Enter your credentials to access the gym dashboard. This page uses a strong visual style and gym equipment-themed layout to evoke a modern workout experience.
+      </p>
+      <div class="login-card">
+        <header>
+          <h2>Sign in</h2>
+          <span>Access your training plan, schedule, and progress metrics.</span>
+        </header>
+        <form>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter password" required />
+          </div>
+          <button class="btn" type="submit">Login to Gym</button>
+        </form>
+        <div class="info-list">
+          <div class="info-item">
+            <strong>Equipment</strong>
+            <span>Dumbbells, Barbell, Kettlebell</span>
+          </div>
+          <div class="info-item">
+            <strong>Style</strong>
+            <span>3D glass panels &amp; dark gym theme</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" aria-label="3D gym equipment display">
+      <div class="equipment">
+        <div class="bench"></div>
+        <div class="barbell"></div>
+        <div class="plate"></div>
+        <div class="kettlebell">
+          <div class="body"></div>
+          <div class="handle"></div>
+          <div class="label">32 KG</div>
+        </div>
+        <div class="shadow-base"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

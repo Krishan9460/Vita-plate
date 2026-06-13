@@ -1,0 +1,12 @@
+tiers of dbms 
+ER Model in dbms 
+how to communication with dbms 
+create table 
+select command
+insert command
+update table 
+
+
+ex Name, Graduation, college name, Roll no 
+
+action: according to the given examples i have provided make me understand above commands in the html format

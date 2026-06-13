@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishan | LinkedIn-style Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6f8;
+      color: #202124;
+    }
+    .container {
+      max-width: 860px;
+      margin: 32px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #0a66c2 0%, #54a0ff 100%);
+      color: white;
+      padding: 32px 28px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+    .header p {
+      margin: 8px 0 0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    .profile-summary {
+      padding: 28px;
+      line-height: 1.7;
+    }
+    .section {
+      border-top: 1px solid #e5e7eb;
+      padding: 24px 28px;
+    }
+    .section:first-of-type {
+      border-top: none;
+    }
+    .section h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      color: #111827;
+    }
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .info-list li {
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+    }
+    .info-label {
+      width: 140px;
+      font-weight: 700;
+      color: #374151;
+    }
+    .info-value {
+      color: #111827;
+      flex: 1;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .skill-chip {
+      background: #e5f1ff;
+      color: #0f3d72;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+    .cta {
+      margin-top: 20px;
+      background: #eef5ff;
+      border-left: 4px solid #0a66c2;
+      padding: 18px 20px;
+      border-radius: 0 12px 12px 0;
+    }
+    .cta p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Krishan</h1>
+      <p>B.Tech Student in Computer Science | MERN Stack Intern | C, C++, Python</p>
+    </div>
+    <div class="profile-summary">
+      <p>
+        I am a Computer Science engineering student at BK Birla Institute of Engineering and Technology with practical experience in MERN stack development. I build web applications, solve programming challenges using C, C++, and Python, and enjoy learning modern full-stack development practices.
+      </p>
+    </div>
+    <div class="section">
+      <h2>Education</h2>
+      <ul class="info-list">
+        <li>
+          <span class="info-label">College</span>
+          <span class="info-value">BK Birla Institute of Engineering and Technology</span>
+        </li>
+        <li>
+          <span class="info-label">Degree</span>
+          <span class="info-value">B.Tech in Computer Science</span>
+        </li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>Experience</h2>
+      <ul class="info-list">
+        <li>
+          <span class="info-label">Internship</span>
+          <span class="info-value">Domain MERN Stack</span>
+        </li>
+      </ul>
+      <div class="cta">
+        <p><strong>Highlights:</strong> Frontend and backend development using MongoDB, Express, React, and Node.js. Collaborated on building user-focused web applications and learning full-stack workflows.</p>
+      </div>
+    </div>
+    <div class="section">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span class="skill-chip">C</span>
+        <span class="skill-chip">C++</span>
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">MongoDB</span>
+        <span class="skill-chip">Express</span>
+        <span class="skill-chip">React</span>
+        <span class="skill-chip">Node.js</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

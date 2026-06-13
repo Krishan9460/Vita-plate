@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Quiz</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0b3d91, #1e3a8a 45%, #0f172a);
+      color: #e2e8f0;
+    }
+    .container {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 28px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 24px;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+    .question-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .question-card h2 {
+      font-size: 1.05rem;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    .option {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+    input[type="radio"] {
+      accent-color: #38bdf8;
+      margin-right: 10px;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      background: linear-gradient(90deg, #38bdf8, #7c3aed);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 16px 30px rgba(56, 189, 248, 0.28);
+    }
+    button:hover {
+      transform: translateY(-1px);
+    }
+    .output {
+      margin-top: 28px;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 18px;
+      border-radius: 18px;
+      font-family: Consolas, 'Courier New', monospace;
+      white-space: pre-wrap;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .hint {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SQL Quiz</h1>
+    <p>Answer all 10 multiple-choice questions and submit to generate a JSON object with your responses.</p>
+    <form id="quizForm">
+      <div id="questions"></div>
+      <button type="submit">Submit Answers</button>
+    </form>
+    <div class="output" id="resultOutput" hidden></div>
+300
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: 'Which SQL command is used to retrieve data from a database?',
+        options: ['INSERT', 'SELECT', 'UPDATE', 'DELETE'],
+      },
+      {
+        q: 'What does the WHERE clause do in SQL?',
+        options: ['Sorts the results', 'Filters rows', 'Defines table structure', 'Joins two tables'],
+      },
+      {
+        q: 'Which SQL command adds a new record to a table?',
+        options: ['SELECT', 'DROP', 'INSERT', 'ALTER'],
+      },
+      {
+        q: 'How do you change existing data inside a table?',
+        options: ['UPDATE', 'CREATE', 'TRUNCATE', 'GRANT'],
+      },
+      {
+        q: 'Which statement removes all rows from a table but keeps the table structure?',
+        options: ['DELETE', 'DROP', 'TRUNCATE', 'ALTER'],
+      },
+      {
+        q: 'How do you create a new table in SQL?',
+        options: ['CREATE TABLE', 'MAKE TABLE', 'BUILD TABLE', 'NEW TABLE'],
+      },
+      {
+        q: 'Which SQL command removes a table and its data from the database?',
+        options: ['DROP TABLE', 'DELETE TABLE', 'REMOVE TABLE', 'TRUNCATE TABLE'],
+      },
+      {
+        q: 'Which keyword is used to sort the result set?',
+        options: ['ORDER BY', 'SORT BY', 'GROUP BY', 'FILTER BY'],
+      },
+      {
+        q: 'Which SQL clause is used to combine rows from two or more tables?',
+        options: ['JOIN', 'UNION', 'GROUP', 'MATCH'],
+      },
+      {
+        q: 'Which keyword is used to ensure each row in a table has a unique value?',
+        options: ['UNIQUE', 'PRIMARY', 'CHECK', 'FOREIGN'],
+      },
+    ];
+
+    const questionContainer = document.getElementById('questions');
+    const resultOutput = document.getElementById('resultOutput');
+
+    function renderQuestions() {
+      questions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+
+        const title = document.createElement('h2');
+        title.textContent = `${index + 1}. ${item.q}`;
+        card.appendChild(title);
+
+        item.options.forEach((option, optionIndex) => {
+          const label = document.createElement('label');
+          label.className = 'option';
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `question-${index}`;
+          radio.value = option;
+          radio.required = true;
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(option));
+          card.appendChild(label);
+        });
+
+        questionContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('quizForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const answers = questions.map((item, index) => {
+        const selected = document.querySelector(`input[name="question-${index}"]:checked`);
+        return {
+          question: item.q,
+          submittedAnswer: selected ? selected.value : null,
+        };
+      });
+
+      resultOutput.hidden = false;
+      resultOutput.textContent = JSON.stringify(answers, null, 2);
+      resultOutput.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>

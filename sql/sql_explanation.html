@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Concepts and Animated ER Diagram</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: rgba(15, 23, 42, 0.92);
+      --surface-soft: #111827;
+      --text: #e2e8f0;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --card: rgba(15, 23, 42, 0.84);
+      --border: rgba(148, 163, 184, 0.35);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #3b82f6 0%, transparent 30%),
+                  radial-gradient(circle at bottom right, #7c3aed 0%, transparent 30%),
+                  linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      color: var(--text);
+    }
+    .wrapper {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 64px;
+    }
+    .hero {
+      display: grid;
+      gap: 24px;
+      padding: 30px 32px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.45);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.06em;
+      color: #ffffff;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+    .hero .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .badge {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #bfdbfe;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid rgba(59, 130, 246, 0.24);
+    }
+    .grid {
+      display: grid;
+      gap: 24px;
+      margin-top: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 60%);
+      filter: blur(30px);
+    }
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+      color: #f8fafc;
+    }
+    .card p,
+    .card li,
+    .card td,
+    .card th {
+      color: #d1d5db;
+    }
+    .card ul {
+      padding-left: 20px;
+      margin: 0;
+      list-style: disc;
+      line-height: 1.8;
+    }
+    .panel {
+      display: grid;
+      gap: 18px;
+    }
+    .code-block {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 20px;
+      border-radius: 20px;
+      font-family: 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      position: relative;
+    }
+    .code-block::before {
+      content: 'SQL';
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .code-block code {
+      color: #e2e8f0;
+    }
+    .diagram-wrap {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.08));
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .diagram-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .diagram-heading span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    }
+    .diagram-heading h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+    .diagram {
+      width: 100%;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+    }
+    .er-svg {
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+    }
+    .entity {
+      fill: rgba(255,255,255,0.05);
+      stroke: #38bdf8;
+      stroke-width: 2;
+      filter: drop-shadow(0 18px 35px rgba(15, 23, 42, 0.35));
+    }
+    .attribute {
+      fill: rgba(255,255,255,0.06);
+      stroke: #a855f7;
+      stroke-width: 1.8;
+    }
+    .relationship {
+      fill: rgba(14, 165, 233, 0.08);
+      stroke: #c084fc;
+      stroke-width: 1.8;
+    }
+    .label {
+      fill: #f8fafc;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .line {
+      stroke: #60a5fa;
+      stroke-width: 2;
+      stroke-dasharray: 6 8;
+      animation: dash 6s linear infinite;
+    }
+    .dot {
+      fill: #ffffff;
+      opacity: 0.8;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes dash {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 28; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.25); }
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.92);
+    }
+    td {
+      color: #e2e8f0;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .tip {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-left: 4px solid #38bdf8;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.06);
+      color: #e2e8f0;
+    }
+    @media (max-width: 720px) {
+      .hero, .card {
+        padding: 22px;
+      }
+      .grid {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <section class="hero">
+      <div>
+        <h1>SQL Concepts Made Visual</h1>
+        <p>Learn DBMS tiers, the ER model, SQL communication flow, and core commands like <strong>CREATE TABLE</strong>, <strong>SELECT</strong>, <strong>INSERT</strong>, and <strong>UPDATE</strong>—all with a colorful layout and animated ER diagrams.</p>
+      </div>
+      <div class="badges">
+        <span class="badge">DBMS Architecture</span>
+        <span class="badge">ER Modeling</span>
+        <span class="badge">SQL Commands</span>
+        <span class="badge">Animated Diagram</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h2>1. DBMS Tiers</h2>
+        <p>DBMS architecture is often organized into tiers to separate responsibilities and improve scalability. Each tier handles different roles in data access.</p>
+        <ul>
+          <li><strong>1-tier:</strong> App and database on one machine. Simple, but limited for real applications.</li>
+          <li><strong>2-tier:</strong> Client requests go directly to the DBMS server. Common for local desktop apps.</li>
+          <li><strong>3-tier:</strong> Client → app server → DBMS. This is ideal for web applications, security, and maintainability.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>2. ER Model Overview</h2>
+        <p>The ER model is a diagrammatic design tool in DBMS. It maps Entities, Attributes, and Relationships so you can plan the database before writing SQL.</p>
+        <ul>
+          <li><strong>Entity:</strong> A real object such as <em>Student</em> or <em>College</em>.</li>
+          <li><strong>Attribute:</strong> Properties like <em>Name</em>, <em>Graduation</em>, <em>College Name</em>, or <em>Roll No</em>.</li>
+          <li><strong>Relationship:</strong> Describes how two entities are linked.</li>
+        </ul>
+        <div class="tip">Example: A <strong>Student</strong> entity may contain <strong>Name</strong>, <strong>Graduation</strong>, <strong>College Name</strong>, and <strong>Roll No</strong>.</div>
+      </article>
+
+      <article class="card diagram-wrap">
+        <div class="diagram-heading">
+          <span></span>
+          <h2>Animated ER Diagram</h2>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 900 420" class="er-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="coloredBlur" />
+                <feMerge>
+                  <feMergeNode in="coloredBlur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="42" y="34" width="240" height="130" rx="24" class="entity" filter="url(#glow)" />
+            <text x="62" y="70" class="label">Student</text>
+            <text x="62" y="100" fill="#cbd5e1" font-size="0.9rem">RollNo</text>
+            <text x="62" y="122" fill="#cbd5e1" font-size="0.9rem">Name</text>
+            <text x="62" y="144" fill="#cbd5e1" font-size="0.9rem">Graduation</text>
+            <text x="62" y="166" fill="#cbd5e1" font-size="0.9rem">CollegeName</text>
+
+            <rect x="620" y="34" width="220" height="120" rx="24" class="entity" filter="url(#glow)" />
+            <text x="648" y="70" class="label">College</text>
+            <text x="648" y="104" fill="#cbd5e1" font-size="0.9rem">Name</text>
+            <text x="648" y="126" fill="#cbd5e1" font-size="0.9rem">Location</text>
+            <text x="648" y="148" fill="#cbd5e1" font-size="0.9rem">Established</text>
+
+            <rect x="330" y="185" width="240" height="100" rx="24" class="relationship" />
+            <text x="360" y="235" class="label">Attends</text>
+            <text x="360" y="262" fill="#cbd5e1" font-size="0.88rem">Many-to-One</text>
+
+            <line x1="280" y1="95" x2="330" y2="235" class="line" />
+            <line x1="560" y1="235" x2="620" y2="95" class="line" />
+            <circle cx="280" cy="95" r="6" class="dot" />
+            <circle cx="620" cy="95" r="6" class="dot" />
+            <circle cx="330" cy="235" r="6" class="dot" />
+            <circle cx="560" cy="235" r="6" class="dot" />
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h2>3. Communicating with DBMS</h2>
+        <p>Applications send SQL statements to the DBMS. The DBMS parses, executes, and returns results. This is the standard flow in web and desktop applications.</p>
+        <ul>
+          <li>1. Connect to the database server</li>
+          <li>2. Send SQL commands from the application</li>
+          <li>3. Receive query results or confirmation</li>
+        </ul>
+        <div class="tip">Backend languages like Python, JavaScript, and Java are commonly used to submit queries to the database.</div>
+      </article>
+
+      <article class="card">
+        <h2>4. CREATE TABLE</h2>
+        <p>Create a table and define the columns that store your data.</p>
+        <div class="code-block"><code>CREATE TABLE Students (
+  RollNo INT PRIMARY KEY,
+  Name VARCHAR(100),
+  Graduation VARCHAR(100),
+  CollegeName VARCHAR(200)
+);</code></div>
+        <p>This command defines a <strong>Students</strong> table with a primary key and text columns.</p>
+      </article>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h2>5. SELECT Command</h2>
+        <p>The <code>SELECT</code> statement is used to read data from one or more tables.</p>
+        <div class="code-block"><code>-- Get all columns from Students
+SELECT * FROM Students;
+
+-- Get only Name and CollegeName
+SELECT Name, CollegeName FROM Students;</code></div>
+        <p>Use <code>*</code> to fetch every column, or specify column names for targeted results.</p>
+      </article>
+
+      <article class="card">
+        <h2>6. INSERT Command</h2>
+        <p>Insert one or more rows into a table with column values.</p>
+        <div class="code-block"><code>INSERT INTO Students (RollNo, Name, Graduation, CollegeName)
+VALUES (101, 'Krishan', 'B.Tech', 'BK Birla Institute of Engineering and Technology');</code></div>
+        <p>This row adds the example student to the <strong>Students</strong> table.</p>
+      </article>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h2>7. UPDATE Table</h2>
+        <p>Update existing rows in a table using a condition.</p>
+        <div class="code-block"><code>UPDATE Students
+SET Graduation = 'B.Tech in Computer Science',
+    CollegeName = 'BK Birla Institute of Engineering and Technology'
+WHERE RollNo = 101;</code></div>
+        <p>Only the row with <strong>RollNo = 101</strong> is updated.</p>
+      </article>
+
+      <article class="card">
+        <h2>Example Student Table</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Roll No</th><th>Name</th><th>Graduation</th><th>College Name</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>101</td><td>Krishan</td><td>B.Tech</td><td>BK Birla Institute of Engineering and Technology</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip">This table represents the data after inserting the student record.</div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

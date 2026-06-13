@@ -1,0 +1,7 @@
+ 
+
+
+create html page
+take 10 easy random sql question
+all question should be option base
+if i submit answer of all question then generate a json with question and submited answer

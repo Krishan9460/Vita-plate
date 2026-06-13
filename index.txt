@@ -1,0 +1,9 @@
+Name krishan 
+course: btech
+college Bk birla institute of Engineering and technology
+Branch computer science
+learned language: c, c++ python 
+internship: Domain Mern stack
+
+
+
